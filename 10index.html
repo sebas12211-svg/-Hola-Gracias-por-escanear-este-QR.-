@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Interactivo 🦷☕🎉</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: auto;
+  padding: 0;
+  background: #40E0D0;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+  transition: background 0.5s ease;
+}
+h1 { 
+  color: #fff; 
+  text-align: center; 
+  font-size: 2em;
+  padding-top: 20px;
+}
+p { font-size: 1.1em; padding: 0 10px; }
+button {
+  margin: 10px;
+  padding: 20px 30px;
+  font-size: 1.4em;
+  cursor: pointer;
+  border-radius: 20px;
+  border: none;
+  transition: all 0.2s ease;
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  font-weight: bold;
+}
+button:hover { 
+  transform: scale(1.1);
+  background: rgba(255,255,255,0.45);
+}
+input[type="text"], input[type="tel"] {
+  padding: 15px;
+  font-size: 1.2em;
+  width: 90%;
+  margin: 10px 0;
+  border-radius: 12px;
+  border: 1px solid #fff;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+input::placeholder { color: #fff; opacity: 0.8; }
+.hidden { display: none; }
+.center { text-align: center; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<!-- Formulario Formspree -->
+<form id="quizForm" action="https://formspree.io/f/mwvnjdnr" method="POST">
+
+<!-- Inputs hidden para guardar respuestas de botones -->
+<input type="hidden" name="respuesta1" id="respuesta1">
+<input type="hidden" name="respuesta2" id="respuesta2">
+<input type="hidden" name="respuesta3" id="respuesta3">
+<input type="hidden" name="respuesta4" id="respuesta4">
+<input type="hidden" name="respuesta5" id="respuesta5">
+<input type="hidden" name="respuesta6" id="respuesta6">
+<input type="hidden" name="respuesta7" id="respuesta7">
+<input type="hidden" name="respuesta8" id="respuesta8">
+<input type="hidden" name="respuesta9" id="respuesta9">
+<input type="hidden" name="respuesta10" id="respuesta10">
+
+<!-- Mensaje de bienvenida -->
+<div id="welcome">
+  <h1>🦷✨ Prometo que este QR no va a doler 😅🎉</h1>
+  <p class="center">¡Hola! 😃 Gracias por escanear este QR.  
+  Aquí no hay presión, solo diversión y curiosidad 😎🎈.  
+  Responde unas preguntas rápidas y al final hay una sorpresa ☕💌😉</p>
+  <div class="center">
+    <button type="button" onclick="startQuiz()">¡Vamos! 🚀</button>
+  </div>
+</div>
+
+<!-- Pregunta 1 -->
+<div id="q1" class="hidden">
+  <p>1️⃣ ¿Te gustan los retos divertidos? 🎯🤩🎲</p>
+  <div class="center">
+    <button type="button" onclick="answerQ('respuesta1','Sí', 'q2','#A0EDE0')">✅ Sí 😄🎉</button>
+    <button type="button" onclick="answerQ('respuesta1','Tal vez', 'q2','#A0EDE0')">🤔 Tal vez 🤷‍♂️🤷‍♀️</button>
+    <button type="button" onclick="nextQ('q1check','#A0EDE0')">❌ No 😢</button>
+  </div>
+</div>
+
+<div id="q1check" class="hidden center">
+  <p>¿Estás seguro? 😳</p>
+  <button type="button" onclick="endMsg()">✅ Sí 👍</button>
+  <button type="button" onclick="backQ('q1check','q1')">❌ No 🔄</button>
+</div>
+
+<!-- Pregunta 2 -->
+<div id="q2" class="hidden">
+  <p>2️⃣ ¿Te parece bien que alguien sea un poco creativo para conocerte mejor? 🎨✨💡</p>
+  <div class="center">
+    <button type="button" onclick="answerQ('respuesta2','Sí','q3','#FF6B6B')">✅ Sí 😎</button>
+    <button type="button" onclick="endMsg()">❌ No 😅</button>
+  </div>
+</div>
+
+<!-- Pregunta 3 -->
+<div id="q3" class="hidden">
+  <p>3️⃣ ¿Café ☕, té 🍵 u otra bebida 🥤 para levantar el ánimo? 😁</p>
+  <div class="center">
+    <button type="button" onclick="answerQ('respuesta3','Café','q4','#90E0EF')">☕ Café 😋</button>
+    <button type="button" onclick="answerQ('respuesta3','Té','q4','#90E0EF')">🍵 Té 🌿</button>
+    <input type="text" placeholder="Otra... 🥤🍹🍫" id="input3">
+    <button type="button" onclick="answerInput('respuesta3','input3','q4','#90E0EF')">✅ Listo</button>
+  </div>
+</div>
+
+<!-- Pregunta 4 -->
+<div id="q4" class="hidden">
+  <p>4️⃣ ¿Eres más de mañanas 🌅 o noches 🌙✨? </p>
+  <div class="center">
+    <button type="button" onclick="answerQ('respuesta4','Mañanas','q5','#A0EDE0')">🌅 Mañanas 😃</button>
+    <button type="button" onclick="answerQ('respuesta4','Noches','q5','#A0EDE0')">🌙 Noches 😴</button>
+  </div>
+</div>
+
+<!-- Pregunta 5 -->
+<div id="q5" class="hidden">
+  <p>5️⃣ ¿Cuál es tu comida favorita? 😋🍕🍔🍣🍝</p>
+  <div class="center">
+    <button type="button" onclick="answerQ('respuesta5','Pizza','q6','#FF6B6B')">Pizza 🍕</button>
+    <button type="button" onclick="answerQ('respuesta5','Hamburguesa','q6','#FF6B6B')">Hamburguesa 🍔</button>
+    <button type="button" onclick="answerQ('respuesta5','Sushi','q6','#FF6B6B')">Sushi 🍣</button>
+    <button type="button" onclick="answerQ('respuesta5','Pasta','q6','#FF6B6B')">Pasta 🍝</button>
+    <input type="text" placeholder="Otra... 🥗🌮🍜" id="input5">
+    <button type="button" onclick="answerInput('respuesta5','input5','q6','#FF6B6B')">✅ Listo</button>
+  </div>
+</div>
+
+<!-- Pregunta 6 -->
+<div id="q6" class="hidden">
+  <p>6️⃣ ¿Cuál lugar en el mundo te gustaría conocer? ✈️🌍🏖️🏔️</p>
+  <input type="text" id="input6" placeholder="Escribe tu respuesta...">
+  <div class="center">
+    <button type="button" onclick="answerInput('respuesta6','input6','q7','#90E0EF')">✅ Listo</button>
+  </div>
+</div>
+
+<!-- Pregunta 7 -->
+<div id="q7" class="hidden">
+  <p>7️⃣ ¿Cuál es tu color favorito? 🎨🌈</p>
+  <input type="text" id="input7" placeholder="Escribe tu respuesta...">
+  <div class="center">
+    <button type="button" onclick="answerInput('respuesta7','input7','q8','#A0EDE0')">✅ Listo</button>
+  </div>
+</div>
+
+<!-- Pregunta 8 -->
+<div id="q8" class="hidden">
+  <p>8️⃣ Dulce 🍫 o salado 🍿, ¿qué prefieres? 😋</p>
+  <div class="center">
+    <button type="button" onclick="answerQ('respuesta8','Dulce','q9','#FF6B6B')">🍫 Dulce 😍</button>
+    <button type="button" onclick="answerQ('respuesta8','Salado','q9','#FF6B6B')">🍿 Salado 😎</button>
+  </div>
+</div>
+
+<!-- Pregunta 9 -->
+<div id="q9" class="hidden">
+  <p>9️⃣ Si alguien (yo) te invitara a un café ☕💌, ¿aceptarías? 😳🥳</p>
+  <div class="center">
+    <button type="button" onclick="answerQ('respuesta9','Sí','q10','#90E0EF')">✅ Sí 😄</button>
+    <button type="button" onclick="answerQ('respuesta9','No','end','#FF6B6B')">❌ No 😅</button>
+  </div>
+</div>
+
+<!-- Pregunta 10 -->
+<div id="q10" class="hidden">
+  <p>🔟 ¿Prefieres desayuno 🥐☀️ o café por la tarde ☕🌇? </p>
+  <div class="center">
+    <button type="button" onclick="answerQ('respuesta10','Desayuno','q11','#A0EDE0')">🥐 Desayuno 😋</button>
+    <button type="button" onclick="answerQ('respuesta10','Café tarde','q11','#A0EDE0')">☕ Café tarde 😎</button>
+  </div>
+</div>
+
+<!-- Número final -->
+<div id="q11" class="hidden">
+  <p>📲 Escribe tu número por favor y pronto recibirás una invitación 💌✨</p>
+  <input type="tel" name="numero" placeholder="Tu número...">
+  <div class="center">
+    <button type="submit">💌 Enviar todo</button>
+  </div>
+</div>
+
+<!-- Mensaje final -->
+<div id="end" class="hidden center">
+  <p>🎉 ¡Gracias por tu tiempo! ☕🙂💖</p>
+</div>
+
+</form>
+
+<script>
+function startQuiz(){
+  document.getElementById('welcome').classList.add('hidden');
+  nextQ('q1','#A0EDE0');
+}
+
+function nextQ(id, bgColor){
+  document.querySelectorAll('div[id^="q"]').forEach(d=>d.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  if(bgColor) document.body.style.background = bgColor;
+}
+
+function backQ(current,target){
+  document.getElementById(current).classList.add('hidden');
+  document.getElementById(target).classList.remove('hidden');
+}
+
+function endMsg(){
+  document.querySelectorAll('div[id^="q"]').forEach(d=>d.classList.add('hidden'));
+  document.getElementById('end').classList.remove('hidden');
+}
+
+// Guardar respuestas en inputs hidden
+function answerQ(hiddenId,value,nextId,bg){
+  document.getElementById(hiddenId).value = value;
+  nextQ(nextId,bg);
+}
+
+function answerInput(hiddenId,inputId,nextId,bg){
+  const val = document.getElementById(inputId).value;
+  if(val) document.getElementById(hiddenId).value = val;
+  nextQ(nextId,bg);
+}
+</script>
+
+</body>
+</html>
